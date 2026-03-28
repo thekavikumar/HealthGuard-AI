@@ -1,0 +1,221 @@
+export type PortalId = 'athenahealth' | 'cvs-pharmacy' | 'cigna' | 'google-fit';
+export type FHIRResourceType = 'Patient' | 'Condition' | 'MedicationRequest' | 'Observation' | 'Immunization' | 'Appointment';
+export interface CodeableConcept {
+    coding?: Array<{
+        system?: string;
+        code?: string;
+        display?: string;
+    }>;
+    text?: string;
+}
+export interface Reference {
+    reference?: string;
+    display?: string;
+}
+export interface Period {
+    start?: string;
+    end?: string;
+}
+export interface Quantity {
+    value?: number;
+    unit?: string;
+    system?: string;
+    code?: string;
+}
+export interface HumanName {
+    use?: string;
+    family?: string;
+    given?: string[];
+    text?: string;
+}
+export interface ContactPoint {
+    system?: string;
+    value?: string;
+    use?: string;
+}
+export interface Address {
+    use?: string;
+    line?: string[];
+    city?: string;
+    state?: string;
+    postalCode?: string;
+    country?: string;
+}
+export interface FHIRPatient {
+    resourceType: 'Patient';
+    id: string;
+    name?: HumanName[];
+    birthDate?: string;
+    gender?: 'male' | 'female' | 'other' | 'unknown';
+    telecom?: ContactPoint[];
+    address?: Address[];
+}
+export interface FHIRCondition {
+    resourceType: 'Condition';
+    id: string;
+    clinicalStatus?: CodeableConcept;
+    verificationStatus?: CodeableConcept;
+    code?: CodeableConcept;
+    subject: Reference;
+    onsetDateTime?: string;
+    recordedDate?: string;
+    note?: Array<{
+        text: string;
+    }>;
+}
+export interface FHIRMedicationRequest {
+    resourceType: 'MedicationRequest';
+    id: string;
+    status: 'active' | 'completed' | 'cancelled' | 'stopped' | 'on-hold';
+    intent: string;
+    medicationCodeableConcept?: CodeableConcept;
+    subject: Reference;
+    authoredOn?: string;
+    dosageInstruction?: Array<{
+        text?: string;
+        doseAndRate?: Array<{
+            doseQuantity?: Quantity;
+        }>;
+    }>;
+    dispenseRequest?: {
+        validityPeriod?: Period;
+        numberOfRepeatsAllowed?: number;
+    };
+}
+export interface FHIRObservation {
+    resourceType: 'Observation';
+    id: string;
+    status: 'registered' | 'preliminary' | 'final' | 'amended' | 'corrected';
+    category?: CodeableConcept[];
+    code: CodeableConcept;
+    subject: Reference;
+    effectiveDateTime?: string;
+    valueQuantity?: Quantity;
+    valueCodeableConcept?: CodeableConcept;
+    valueString?: string;
+    interpretation?: CodeableConcept[];
+    referenceRange?: Array<{
+        low?: Quantity;
+        high?: Quantity;
+        text?: string;
+    }>;
+}
+export interface FHIRImmunization {
+    resourceType: 'Immunization';
+    id: string;
+    status: 'completed' | 'entered-in-error' | 'not-done';
+    vaccineCode: CodeableConcept;
+    patient: Reference;
+    occurrenceDateTime?: string;
+    primarySource?: boolean;
+    note?: Array<{
+        text: string;
+    }>;
+}
+export interface FHIRAppointment {
+    resourceType: 'Appointment';
+    id: string;
+    status: 'booked' | 'arrived' | 'fulfilled' | 'cancelled' | 'noshow';
+    serviceType?: CodeableConcept[];
+    specialty?: CodeableConcept[];
+    start?: string;
+    end?: string;
+    comment?: string;
+    participant?: Array<{
+        actor?: Reference;
+        status: string;
+    }>;
+}
+export type FHIRResource = FHIRPatient | FHIRCondition | FHIRMedicationRequest | FHIRObservation | FHIRImmunization | FHIRAppointment;
+export interface FHIRBundle<T extends FHIRResource = FHIRResource> {
+    resourceType: 'Bundle';
+    type: string;
+    total?: number;
+    entry?: Array<{
+        resource: T;
+    }>;
+}
+export interface HealthGraphEntry {
+    id: string;
+    userId: string;
+    resourceType: FHIRResourceType;
+    sourcePortal: PortalId;
+    fhirResourceId: string;
+    data: FHIRResource;
+    isCanonical: boolean;
+    createdAt: Date;
+    updatedAt: Date;
+}
+export interface HealthConflict {
+    id: string;
+    userId: string;
+    resourceType: FHIRResourceType;
+    field: string;
+    sourceAPortal: PortalId;
+    sourceAValue: unknown;
+    sourceBPortal: PortalId;
+    sourceBValue: unknown;
+    resolvedAt?: Date;
+    resolution?: {
+        chosenPortal: PortalId;
+        chosenValue: unknown;
+        resolvedBy: 'user' | 'agent';
+    };
+}
+export type AlertType = 'drug-interaction' | 'overdue-screening' | 'lab-trend' | 'vaccine-gap';
+export type AlertSeverity = 'critical' | 'warning' | 'info';
+export interface Alert {
+    id: string;
+    userId: string;
+    type: AlertType;
+    severity: AlertSeverity;
+    payload: {
+        title: string;
+        description: string;
+        affectedMedications?: string[];
+        interactionDetail?: string;
+        screeningType?: string;
+        lastPerformed?: string;
+        labName?: string;
+        trend?: 'increasing' | 'decreasing';
+        vaccineName?: string;
+    };
+    acknowledgedAt?: Date;
+    stepUpRequired: boolean;
+}
+export interface PreVisitBrief {
+    id: string;
+    userId: string;
+    appointmentId: string;
+    appointmentDate: Date;
+    providerName: string;
+    specialty: string;
+    generatedAt: Date;
+    gcsPdfPath: string;
+    geminiQuestions: Array<{
+        question: string;
+        context: string;
+    }>;
+    healthSummary: string;
+}
+export interface DoctorShare {
+    id: string;
+    userId: string;
+    shareToken: string;
+    scopes: Array<'medications' | 'conditions' | 'labs' | 'immunizations' | 'appointments'>;
+    expiresAt: Date;
+    createdAt: Date;
+    revokedAt?: Date;
+    lastAccessedAt?: Date;
+}
+export interface AuditLogEntry {
+    id: string;
+    userId: string;
+    actor: string;
+    action: string;
+    resource: string;
+    portal?: PortalId;
+    metadata?: Record<string, unknown>;
+    createdAt: Date;
+}
+//# sourceMappingURL=index.d.ts.map

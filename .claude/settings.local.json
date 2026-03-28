@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"E:/Hackathons/HealthGuard-AI/apps/web/src/app/\\(app\\)/\")",
+      "Bash(ls \"E:/Hackathons/HealthGuard-AI/apps/web/src/app/\\(app\\)/dashboard/\")",
+      "Bash(ls \"E:/Hackathons/HealthGuard-AI/apps/web/src/app/\\(app\\)/connections/\")",
+      "Bash(ls \"E:/Hackathons/HealthGuard-AI/apps/web/src/app/\\(app\\)/alerts/\")",
+      "Bash(ls \"E:/Hackathons/HealthGuard-AI/apps/web/src/app/\\(app\\)/briefs/\")",
+      "Bash(ls \"E:\\\\Hackathons\\\\HealthGuard-AI\\\\apps\\\\web\\\\src\\\\app\\\\\\\\\\(app\\\\\\\\\\)\\\\dashboard\")",
+      "Bash(ls \"E:\\\\Hackathons\\\\HealthGuard-AI\\\\apps\\\\web\\\\src\\\\app\\\\\\(app\\)\")",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:api.github.com)",
+      "Bash(find /e/Hackathons/HealthGuard-AI -maxdepth 3 -name .env* -type f)",
+      "WebFetch(domain:registry.npmjs.org)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:auth0.com)",
+      "Bash(npx tsc:*)",
+      "Bash(pnpm --filter @healthguard/api db:generate)",
+      "Bash(pnpm --filter @healthguard/api typecheck)",
+      "Bash(find E:/Hackathons/HealthGuard-AI/node_modules/.pnpm/@langchain+google-vertexai@2.1.26* -name index.d.ts)",
+      "Bash(pnpm --filter @healthguard/web typecheck)",
+      "Bash(pnpm --filter @healthguard/api db:migrate)",
+      "Bash(npx tsx -e \":*)",
+      "Bash(npx tsx:*)",
+      "Bash(pnpm --filter @healthguard/api add @langchain/google-genai)",
+      "Bash(npm view:*)",
+      "Bash(find E:/Hackathons/HealthGuard-AI/node_modules/.pnpm/ -path *@auth0+ai-langchain* -name index.d.ts)",
+      "Bash(find E:/Hackathons/HealthGuard-AI/node_modules/.pnpm/@auth0+ai-langchain@5.0.0* -name Auth0AI.d.ts -path */esm/*)",
+      "Bash(find:*)",
+      "Bash(pnpm install:*)",
+      "Bash(node -e \"import\\(''@auth0/ai-langchain''\\).then\\(m => console.log\\(Object.keys\\(m\\)\\)\\)\")",
+      "Bash(node -e \"import\\(''@auth0/ai''\\).then\\(m => console.log\\(Object.keys\\(m\\)\\)\\)\")",
+      "Bash(pnpm --filter @healthguard/api install)",
+      "Bash(node --loader tsx/esm -e \"import { createRequire } from ''node:module''; const r = createRequire\\(import.meta.url\\); const m = r\\(''@auth0/ai-langchain''\\); console.log\\(typeof m.Auth0AI, typeof m.getAccessTokenFromTokenVault\\);\")",
+      "Bash(pnpm --filter @healthguard/api add googleapis)"
+    ]
+  }
+}

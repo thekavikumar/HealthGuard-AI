@@ -1,0 +1,9 @@
+{
+  "buildCommand": "pnpm --filter @healthguard/web build",
+  "outputDirectory": "apps/web/.next",
+  "installCommand": "pnpm install",
+  "framework": "nextjs",
+  "env": {
+    "NEXT_PUBLIC_API_URL": "@healthguard-api-url"
+  }
+}
